@@ -32,19 +32,9 @@ public class AppGui extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-       /*
-        vista.setControlador(controlador);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(AppGui.class.getResource("main-view.fxml"));
-        fxmlLoader.setController(vista);
 
-        Scene scene = new Scene(fxmlLoader.load(), 850, 680);
-
-        stage.setTitle("QWANTUM");
-        stage.setScene(scene);
-        stage.show();*/
-
-        //------agregue esto---------
+        //------sonido para los botones---------
         Sonido.cargarEfecto("tirarDados", "/com/example/juegoqwantum/sonidos/dados_tirados.mp3");
         Sonido.cargarEfecto("penalizar", "/com/example/juegoqwantum/sonidos/penalizacion.mp3");
         Sonido.cargarEfecto("finDeJuego", "/com/example/juegoqwantum/sonidos/finDeJuego.mp3");

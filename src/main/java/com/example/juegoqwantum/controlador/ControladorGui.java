@@ -98,30 +98,9 @@ public class ControladorGui implements IControladorRemoto {
         }
     }
 
-    private boolean puedeElegir() throws RemoteException {
-        for (Jugador j : modelo.getJugadoresQuePuedenElegir()) {
-            if (j.getNombre().equals(nombreJugador)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
 
     public void pasar() throws RemoteException {
         modelo.pasar(nombreJugador);
-    }
-
-
-    public void reiniciarJuego() throws RemoteException {
-        modelo.reiniciarJuego();
-        AppGui.appGui.setScene(Paths.CONFIG);
-    }
-
-    public void salir() throws RemoteException {
-        modelo.salirDelJuego(nombreJugador);
-        Platform.exit();
-        System.exit(0);
     }
 
     public void volverAJugar()throws RemoteException {
