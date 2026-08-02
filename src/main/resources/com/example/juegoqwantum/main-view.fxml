@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="850.0" styleClass="fondo" stylesheets="@estilos/estilo.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+
+            <VBox maxHeight="100.0">
+               <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <StackPane prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" height="45.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="200.0">
+                           <fill>
+                              <LinearGradient endX="1.0" endY="0.5924170616113744" startY="0.5545023696682464">
+                                 <stops>
+                                    <Stop>
+                                       <color>
+                                          <Color red="0.8684210777282715" green="0.2362694889307022" blue="0.1527777761220932" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.007662835249042145">
+                                       <color>
+                                          <Color red="0.8684210777282715" green="0.2362694889307022" blue="0.1527777761220932" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.3103448275862069">
+                                       <color>
+                                          <Color red="0.5833333134651184" green="0.375" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.7011494252873559">
+                                       <color>
+                                          <Color red="0.9330609440803528" green="1.0" blue="0.11999999731779099" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.9841213413911598">
+                                       <color>
+                                          <Color red="0.3799999952316284" green="0.6282973885536194" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="0.3799999952316284" green="0.6282973885536194" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                 </stops>
+                              </LinearGradient>
+                           </fill>
+                           <effect>
+                              <BoxBlur height="0.0" width="29.0" />
+                           </effect>
+                           <StackPane.margin>
+                              <Insets />
+                           </StackPane.margin>
+                        </Rectangle>
+                        <Label text="QWANTUM" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="27.0" />
+                           </font>
+                           <effect>
+                              <DropShadow height="6.34" radius="9.265" spread="0.3" width="32.72" />
+                           </effect>
+                        </Label>
+                     </children>
+                  </StackPane>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
+                  <MenuBar>
+                    <menus>
+                      <Menu mnemonicParsing="false" text="Menu">
+                        <items>
+                          <MenuItem mnemonicParsing="false" text="Guardar Partida" />
+                        </items>
+                      </Menu>
+                    </menus>
+                  </MenuBar>
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <HBox alignment="CENTER" prefWidth="200.0" VBox.vgrow="NEVER">
+               <children>
+                  <StackPane>
+                     <children>
+                        <Rectangle arcHeight="50.0" arcWidth="10.0" height="30.0" smooth="false" stroke="#b5afaf" strokeWidth="3.0" width="180.0">
+                           <fill>
+                              <RadialGradient centerX="0.6049723756906077" centerY="0.5284360189573459" focusDistance="-0.13793103448275867" radius="1.0">
+                                 <stops>
+                                    <Stop>
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.1437769087964608">
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.5593869731800764">
+                                       <color>
+                                          <Color red="0.41842105984687805" green="0.41447368264198303" blue="0.4736842215061188" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="1.0" green="1.0" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                 </stops>
+                              </RadialGradient>
+                           </fill></Rectangle>
+                        <Label fx:id="lbJugador" text="TURNO : " textFill="#f8f5f5">
+                           <font>
+                              <Font name="Anta Regular" size="16.0" />
+                           </font></Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets left="8.0" />
+                     </HBox.margin>
+                  </StackPane>
+                  <Pane opacity="0.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <StackPane layoutX="10.0" layoutY="10.0">
+                     <children>
+                        <Rectangle arcHeight="50.0" arcWidth="10.0" height="30.0" smooth="false" stroke="#b5afaf" strokeWidth="3.0" width="180.0">
+                           <fill>
+                              <RadialGradient centerX="0.6049723756906077" centerY="0.5284360189573459" focusDistance="-0.13793103448275867" radius="1.0">
+                                 <stops>
+                                    <Stop>
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.1437769087964608">
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.5593869731800764">
+                                       <color>
+                                          <Color red="0.41842105984687805" green="0.41447368264198303" blue="0.4736842215061188" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="1.0" green="1.0" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                 </stops>
+                              </RadialGradient>
+                           </fill>
+                        </Rectangle>
+                        <Label fx:id="lbTiradas" text="TIRADAS : 0/2" textFill="#f8f5f5">
+                           <font>
+                              <Font name="Anta Regular" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </StackPane>
+                  <Pane prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <StackPane layoutX="193.0" layoutY="10.0">
+                     <children>
+                        <Rectangle arcHeight="50.0" arcWidth="10.0" height="30.0" smooth="false" stroke="#b5afaf" strokeWidth="3.0" width="180.0">
+                           <fill>
+                              <RadialGradient centerX="0.6049723756906077" centerY="0.5284360189573459" focusDistance="-0.13793103448275867" radius="1.0">
+                                 <stops>
+                                    <Stop>
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.1437769087964608">
+                                       <color>
+                                          <Color red="0.14956140518188477" green="0.14912280440330505" blue="0.15789473056793213" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.5593869731800764">
+                                       <color>
+                                          <Color red="0.41842105984687805" green="0.41447368264198303" blue="0.4736842215061188" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="1.0" green="1.0" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                 </stops>
+                              </RadialGradient>
+                           </fill>
+                        </Rectangle>
+                        <Label fx:id="lbPenalizar" text="PENALIZACION: 0" textFill="#f8f5f5">
+                           <font>
+                              <Font name="Anta Regular" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets right="8.0" />
+                     </HBox.margin>
+                  </StackPane>
+               </children>
+               <padding>
+                  <Insets bottom="3.0" top="3.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+               </children>
+            </VBox>
+
+    </top>
+   <left>
+                <VBox alignment="CENTER" prefWidth="269.0">
+                    <children>
+                        <StackPane maxWidth="288.0" minWidth="288.0" prefHeight="55.0" prefWidth="288.0">
+                            <children>
+                                <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#b773e5" height="55.0" stroke="BLACK" strokeType="INSIDE" width="288.0">
+                                    <effect>
+                                        <Glow level="0.0" />
+                                    </effect>
+                                </Rectangle>
+                                <HBox prefHeight="51.0" prefWidth="280.0">
+                                    <children>
+                                        <StackPane prefHeight="150.0" prefWidth="200.0">
+                                            <children>
+                                                <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                                <Label fx:id="lbVioleta1" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
+                                            </children>
+                                        </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbVioleta2" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbVioleta3" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbVioleta4" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                        <Separator orientation="VERTICAL" prefHeight="50.0" />
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbVioleta5" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbVioleta6" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                                    </children>
+                                </HBox>
+                            </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                        </StackPane>
+                  <StackPane layoutX="30.0" layoutY="102.0" maxWidth="288.0" minWidth="288.0" prefHeight="55.0" prefWidth="288.0">
+                     <children>
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#309be3" height="55.0" stroke="BLACK" strokeType="INSIDE" width="288.0">
+                           <effect>
+                              <Glow level="0.0" />
+                           </effect>
+                        </Rectangle>
+                        <HBox prefHeight="51.0" prefWidth="280.0">
+                           <children>
+                              <StackPane prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste1" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste2" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste3" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste4" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                        <Separator orientation="VERTICAL" prefHeight="50.0" />
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste5" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbCeleste6" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </StackPane>
+                  <StackPane layoutX="30.0" layoutY="112.0" maxWidth="288.0" minWidth="288.0" prefHeight="55.0" prefWidth="288.0">
+                     <children>
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#e33030" height="55.0" stroke="BLACK" strokeType="INSIDE" width="288.0">
+                           <effect>
+                              <Glow level="0.0" />
+                           </effect>
+                        </Rectangle>
+                        <HBox prefHeight="51.0" prefWidth="280.0">
+                           <children>
+                              <StackPane prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo1" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo2" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo3" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo4" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                        <Separator orientation="VERTICAL" prefHeight="50.0" />
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo5" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbRojo6" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+                     </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+                  </StackPane>
+                  <StackPane layoutX="30.0" layoutY="317.0" maxWidth="288.0" minWidth="288.0" prefHeight="55.0" prefWidth="288.0">
+                     <children>
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#c7e330" height="55.0" stroke="BLACK" strokeType="INSIDE" width="288.0">
+                           <effect>
+                              <Glow level="0.0" />
+                           </effect>
+                        </Rectangle>
+                        <HBox prefHeight="51.0" prefWidth="280.0">
+                           <children>
+                              <StackPane prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo1" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo2" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo3" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo4" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                        <Separator orientation="VERTICAL" prefHeight="50.0" />
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo5" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <StackPane layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                                 <children>
+                                    <Circle fill="WHITE" radius="16.0" stroke="WHITE" strokeType="INSIDE" />
+                                    <Label fx:id="lbAmarillo6" text="0">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+                     </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+                  </StackPane>
+            <GridPane alignment="CENTER" hgap="10.0" style="-fx-border-color: black;">
+              <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="40.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="-Infinity" minHeight="40.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label fx:id="lbTotalColumna1" text="0" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbTotalColumna2" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbTotalColumna3" text="0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbTotalColumna4" text="0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbTotalColumna5" text="0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbTotalColumna6" text="0" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Anta Regular" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+            </GridPane>
+                    </children>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
+                </VBox>
+
+   </left>
+   <right>
+      <VBox alignment="CENTER" prefWidth="144.0" spacing="20.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnTirarTodosLosDados" mnemonicParsing="false" onAction="#tirarTodoLosDados" styleClass="buttonTirar" stylesheets="@estilos/estilo.css" text="TIRAR DADOS" textAlignment="CENTER" textFill="#49dd0494" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font></Button>
+            <Button fx:id="btnTirarDadosElegidos" mnemonicParsing="false" onAction="#tirarDadosElegidos" stylesheets="@estilos/estilo.css" text="Tirar Dados Elegidos" textFill="WHITE">
+               <cursor>
+                  <Cursor fx:constant="NONE" />
+               </cursor>
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="buttonTirarDadosElegidos" />
+                  <String fx:value="button" />
+               </styleClass></Button>
+            <MenuButton fx:id="btnElegirColor" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" stylesheets="@estilos/estilo.css" text="Elegir COLOR" textAlignment="CENTER" textFill="WHITE">
+              <items>
+                <MenuItem fx:id="itemVioleta" mnemonicParsing="false" onAction="#elegirVioleta" text="VIOLETA" />
+                <MenuItem fx:id="itemCeleste" mnemonicParsing="false" onAction="#elegirCeleste" text="CELESTE" />
+                  <MenuItem fx:id="itemRojo" mnemonicParsing="false" onAction="#elegirRojo" text="ROJO" />
+                  <MenuItem fx:id="itemAmarillo" mnemonicParsing="false" onAction="#elegirAmarillo" text="AMARILLO" />
+              </items>
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="buttonElegirColor" />
+                  <String fx:value="button" />
+               </styleClass>
+            </MenuButton>
+            <Button fx:id="btnPenalizar" mnemonicParsing="false" onAction="#penalizar" stylesheets="@estilos/estilo.css" text="PENALIZAR" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="buttonPenalizar" />
+                  <String fx:value="button" />
+               </styleClass></Button>
+         </children>
+         <BorderPane.margin>
+            <Insets left="10.0" right="20.0" />
+         </BorderPane.margin>
+      </VBox>
+   </right>
+   <center>
+      <GridPane fx:id="gridPaneDados" alignment="CENTER" visible="false" BorderPane.alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="-Infinity" minHeight="10.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="10.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" minHeight="10.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <StackPane fx:id="spDadoComun" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1">
+               <children>
+                  <Rectangle arcHeight="25.0" arcWidth="25.0" fill="#e4e4e4" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoComun" text="5">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor1" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="1">
+               <children>
+                  <Rectangle fx:id="rectDadoColor1" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor1" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor2" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <Rectangle fx:id="rectDadoColor2" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor2" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor3" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+               <children>
+                  <Rectangle fx:id="rectDadoColor3" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor3" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor4" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="2">
+               <children>
+                  <Rectangle fx:id="rectDadoColor4" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor4" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor5" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <Rectangle fx:id="rectDadoColor5" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor5" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            <StackPane fx:id="spDadoColor6" onMouseClicked="#onDadoSeleccionado" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+               <children>
+                  <Rectangle fx:id="rectDadoColor6" arcHeight="25.0" arcWidth="25.0" fill="DODGERBLUE" height="80.0" stroke="BLACK" strokeType="INSIDE" width="80.0" />
+                  <Circle fill="WHITE" radius="37.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Label fx:id="lbDadoColor6" text="5" textFill="WHITE">
+                     <font>
+                        <Font name="Anta Regular" size="41.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+         </children>
+      </GridPane>
+   </center>
+   <bottom>
+
+
+            <HBox alignment="CENTER" prefHeight="200.0" styleClass="borderPane-bottom" stylesheets="@estilos/estilo.css" BorderPane.alignment="CENTER" VBox.vgrow="NEVER">
+               <children>
+            <Pane minWidth="100.0" prefWidth="100.0">
+               <HBox.margin>
+                  <Insets right="25.0" />
+               </HBox.margin></Pane>
+                  <Label fx:id="mensaje" alignment="CENTER" maxHeight="-Infinity" text="Empezemos a Jugar !!!" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Anta Regular" size="24.0" />
+                     </font>
+                     <textFill>
+                        <LinearGradient endX="0.7962085308056872" endY="0.5876777251184835">
+                           <stops>
+                              <Stop>
+                                 <color>
+                                    <Color red="0.7401589751243591" green="0.11019736528396606" blue="0.8815789222717285" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="0.007662835249042145">
+                                 <color>
+                                    <Color red="0.7401589751243591" green="0.11019736528396606" blue="0.8815789222717285" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="0.3218390804597698">
+                                 <color>
+                                    <Color red="0.4399999976158142" green="0.595107913017273" blue="0.8799999952316284" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="0.5884583481455149">
+                                 <color>
+                                    <Color red="0.9700000286102295" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="1.0">
+                                 <color>
+                                    <Color red="0.8763157725334167" green="0.9736841917037964" />
+                                 </color>
+                              </Stop>
+                           </stops>
+                        </LinearGradient>
+                     </textFill>
+                  </Label>
+                  <Button fx:id="btnPasar" minWidth="100.0" mnemonicParsing="false" onAction="#jugadorDijoQueNo" styleClass="buttonPasarJugador" stylesheets="@estilos/estilo.css" text="No, paso..." textAlignment="CENTER" visible="false">
+               <HBox.margin>
+                  <Insets left="25.0" right="25.0" />
+               </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+
+
+   </bottom>
+</BorderPane>

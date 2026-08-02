@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane minHeight="680.0" minWidth="850.0" styleClass="fondo-config" stylesheets="@estilos/estilo.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+      <top>
+
+          <StackPane BorderPane.alignment="CENTER">
+              <children>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="91.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="348.0">
+                      <fill>
+                          <LinearGradient endX="1.0" endY="0.5924170616113744" startY="0.5545023696682464">
+                              <stops>
+                                  <Stop>
+                                      <color>
+                                          <Color red="0.8684210777282715" green="0.2362694889307022" blue="0.1527777761220932" />
+                                      </color>
+                                  </Stop>
+                                  <Stop offset="0.007662835249042145">
+                                      <color>
+                                          <Color red="0.8684210777282715" green="0.2362694889307022" blue="0.1527777761220932" />
+                                      </color>
+                                  </Stop>
+                                  <Stop offset="0.3103448275862069">
+                                      <color>
+                                          <Color red="0.5833333134651184" green="0.375" blue="1.0" />
+                                      </color>
+                                  </Stop>
+                                  <Stop offset="0.7011494252873559">
+                                      <color>
+                                          <Color red="0.9330609440803528" green="1.0" blue="0.11999999731779099" />
+                                      </color>
+                                  </Stop>
+                                  <Stop offset="0.9841213413911598">
+                                      <color>
+                                          <Color red="0.3799999952316284" green="0.6282973885536194" blue="1.0" />
+                                      </color>
+                                  </Stop>
+                                  <Stop offset="1.0">
+                                      <color>
+                                          <Color red="0.3799999952316284" green="0.6282973885536194" blue="1.0" />
+                                      </color>
+                                  </Stop>
+                              </stops>
+                          </LinearGradient>
+                      </fill>
+                      <effect>
+                          <BoxBlur height="0.0" width="29.0" />
+                      </effect>
+                      <StackPane.margin>
+                          <Insets />
+                      </StackPane.margin>
+               </Rectangle>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="100.0" prefWidth="322.0" text="QWANTUM" textAlignment="CENTER" textFill="WHITE">
+                      <font>
+                          <Font name="System Bold" size="53.0" />
+                      </font>
+                      <effect>
+                          <DropShadow height="6.34" radius="9.265" spread="0.3" width="32.72" />
+                      </effect>
+                  </Label>
+              </children>
+         <BorderPane.margin>
+            <Insets top="25.0" />
+         </BorderPane.margin>
+         </StackPane>
+      </top>
+   <center>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="18.0" BorderPane.alignment="CENTER">
+         <children>
+            <StackPane>
+               <children>
+                  <Rectangle arcHeight="80.0" arcWidth="80.0" fill="#1f93ff00" height="160.0" stroke="#eb940c" strokeType="INSIDE" strokeWidth="3.0" width="300.0" />
+                  <VBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Label text="AGREGAR JUGADOR" textFill="#eb940c">
+                           <font>
+                              <Font name="Anta Regular" size="20.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="etNomnreJugador" alignment="CENTER" maxWidth="200.0" promptText="Nuevo jugador">
+                           <font>
+                              <Font name="Anta Regular" size="14.0" />
+                           </font></TextField>
+                        <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onAgregarJugador" styleClass="button-config" stylesheets="@estilos/estilo.css" text="AGREGAR">
+                           <font>
+                              <Font name="Anta Regular" size="13.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onComoSeJuega" styleClass="button-config" stylesheets="@estilos/estilo.css" text="Como se juega ?">
+                     <font>
+                        <Font name="Anta Regular" size="15.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnComenzar" disable="true" mnemonicParsing="false" onAction="#onComenzarJuego" styleClass="button-config" stylesheets="@estilos/estilo.css" text="COMENZAR">
+                     <font>
+                        <Font name="Anta Regular" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <left>
+      <VBox alignment="CENTER" prefHeight="400.0" prefWidth="190.0" BorderPane.alignment="CENTER">
+         <children>
+            <StackPane prefHeight="400.0" prefWidth="200.0">
+               <children>
+                  <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#2197ff00" height="400.0" stroke="#eb940c" strokeType="INSIDE" strokeWidth="3.0" width="200.0" />
+                   <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="190.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <Label alignment="CENTER" prefHeight="30.0" prefWidth="67.0" text="RANKING" textAlignment="CENTER" textFill="#eb940c">
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </VBox.margin></Label>
+                        <ListView fx:id="listaGanadores" stylesheets="@estilos/estilo.css">
+                           <styleClass>
+                              <String fx:value="list-cell" />
+                              <String fx:value="list-view" />
+                           </styleClass>
+                        </ListView>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </BorderPane.margin>
+      </VBox>
+   </left>
+   <right>
+       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="190.0" BorderPane.alignment="CENTER">
+           <children>
+               <StackPane prefHeight="400.0" prefWidth="200.0">
+                   <children>
+                       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#2197ff00" height="400.0" stroke="#eb940c" strokeType="INSIDE" strokeWidth="3.0" width="200.0" />
+                       <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="190.0" BorderPane.alignment="CENTER">
+                           <children>
+                               <Label alignment="CENTER" prefHeight="30.0" text="SALA DE ESPERA...." textAlignment="CENTER" textFill="#eb940c">
+                                   <padding>
+                                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                   </padding>
+                                   <VBox.margin>
+                                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                   </VBox.margin></Label>
+                               <ListView fx:id="listaJugadoresEnEspera" stylesheets="@estilos/estilo.css">
+                                   <styleClass>
+                                       <String fx:value="list-cell" />
+                                       <String fx:value="list-view" />
+                                   </styleClass>
+                               </ListView>
+                           </children>
+                       </VBox>
+                   </children>
+               </StackPane>
+           </children>
+           <BorderPane.margin>
+               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+           </BorderPane.margin>
+       </VBox>
+   </right></BorderPane>
