@@ -11,7 +11,9 @@ public interface IJuego extends IObservableRemoto {
 
     void reiniciarJuego() throws RemoteException;
 
-    void salirDelJuego(String nombre)throws RemoteException;
+    void comenzarJuego(String nombreJugador) throws RemoteException;
+
+    void salirDelJuego(String nombre) throws RemoteException;
 
     void agregarJugador(String nombre) throws RemoteException;
 
@@ -25,7 +27,7 @@ public interface IJuego extends IObservableRemoto {
 
     boolean elegirCOombinacionAJugadorNoActivo(Jugador jugador, int color) throws RemoteException;
 
-    void pasar(String nombreJugador)throws RemoteException;
+    void pasar(String nombreJugador) throws RemoteException;
 
     void cambiarASiguienteJugador() throws RemoteException;
 
@@ -43,17 +45,17 @@ public interface IJuego extends IObservableRemoto {
 
     ArrayList<Jugador> getJugadores() throws RemoteException;
 
-    ArrayList<Jugador> getJugadoresQuePuedenElegir()throws RemoteException;
+    ArrayList<Jugador> getJugadoresQuePuedenElegir() throws RemoteException;
 
     int getCantidadJugadores() throws RemoteException;
 
     PlanillaDePuntos getPlanillaJugador(String jugador) throws RemoteException;
 
-    int getPenalizacion(String nombreJugador)throws RemoteException;
+    int getPenalizacion(String nombreJugador) throws RemoteException;
 
-    ArrayList<Integer> getPuntajePorColumna(String nombreJugador)throws  RemoteException;
+    ArrayList<Integer> getPuntajePorColumna(String nombreJugador) throws RemoteException;
 
-    Jugador getJugadorConsultado()throws RemoteException;
+    Jugador getJugadorConsultado() throws RemoteException;
 
     PlanillaDePuntos getPlanilla(Jugador j) throws RemoteException;
 
@@ -62,4 +64,7 @@ public interface IJuego extends IObservableRemoto {
     boolean guardar(ArrayList<Jugador> ganadores) throws RemoteException;
 
     ArrayList<Jugador> cargar() throws RemoteException;
+
+    int getCantidadJugadoresListos()throws RemoteException;
+    void confirmarResultados(String nombreJugador) throws RemoteException;
 }

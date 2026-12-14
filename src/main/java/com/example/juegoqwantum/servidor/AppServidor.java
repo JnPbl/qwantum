@@ -10,7 +10,8 @@ import javax.swing.*;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 
-public class AppServidor {
+public class
+AppServidor {
 
     public static void main(String[] args) throws RemoteException{
         ArrayList<String> ips = Util.getIpDisponibles();

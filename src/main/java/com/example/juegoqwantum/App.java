@@ -1,6 +1,5 @@
 package com.example.juegoqwantum;
 
-import com.example.juegoqwantum.controlador.ControladorConsola;
 import com.example.juegoqwantum.model.Juego;
 import com.example.juegoqwantum.vista.VistaConsola;
 

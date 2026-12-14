@@ -5,6 +5,7 @@ module com.example.juegoqwantum {
     requires java.desktop;
     requires LibreriaRMIMVC;
     requires java.rmi;
+    requires jdk.jfr;
 
 
     opens com.example.juegoqwantum.vista to javafx.fxml;

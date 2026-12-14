@@ -2,29 +2,23 @@ package com.example.juegoqwantum;
 
 
 import com.example.juegoqwantum.controlador.ControladorGui;
-import com.example.juegoqwantum.utils.Paths;
 import com.example.juegoqwantum.utils.Sonido;
-import com.example.juegoqwantum.vista.VistaGUIComoSeJuega;
-import com.example.juegoqwantum.vista.VistaGUIConfig;
 import com.example.juegoqwantum.vista.VistaGui;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+
 public class AppGui extends Application {
 
-    public static AppGui appGui;
-    private Stage stageWindows;
-
+    static VistaGui manejadorVista;
     private static ControladorGui controlador;
-
     public static void setControlador(ControladorGui controladorPrincipal) {
         controlador = controladorPrincipal;
     }
-
-
-
 
     public static void main(String[] args) {
         launch();
@@ -43,49 +37,48 @@ public class AppGui extends Application {
 
         //Sonido.playMusicaFondo("/com/example/juegoqwantum/sonidos/musicaFondo.mp3");
 
-        appGui = this;
-        stageWindows = stage;
+        //Levanta el archivo FXML y lo convierte en una escena
+        FXMLLoader fxmlLoader = new FXMLLoader(AppGui.class.getResource("/com/example/juegoqwantum/main-view.fxml"));
+        // Recuerden que lo que JavaFX llama controlador es una clase de Java que contiene el código
+        // manejador de los eventos y los métodos necesarios para manejar la escena.
+        System.out.println(AppGui.manejadorVista);
+        fxmlLoader.setController(AppGui.manejadorVista);
+        Scene scene = new Scene(fxmlLoader.load(), 850, 680);
 
-        setScene(Paths.CONFIG);
+        // Configuración básica del escenario y le asignamos la escena
+        stage.setTitle("QWANTUM");
+        stage.setScene(scene);
+
+        // Aprovechamos y solicitamos el estado actual del servidor
+        controlador.iniciar();
+
+        stage.show();
+
     }
 
 
-    public void setScene(String path) {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(AppGui.class.getResource(path));
+    public static void lanzar(VistaGui manejadorVista, String[] args) {
+        // 1. Asignamos el objeto a nuestro campo estático
+        AppGui.manejadorVista = manejadorVista;
 
-            if (path.equals(Paths.CONFIG)) {
-                VistaGUIConfig vista = new VistaGUIConfig();
-                vista.setControlador(controlador);
-                controlador.setVistaConfig(vista);
+        // 2. Llamamos al método launch() estático de JavaFX
+        launch(args);
+    }
 
-                fxmlLoader.setController(vista);
-
-            }else if (path.equals(Paths.JUEGO)) {
-                VistaGui vista = new VistaGui();
-                vista.setControlador(controlador);
-
-                controlador.setVistaJuego(vista);
-                fxmlLoader.setController(vista);
-
-            }else if (path.equals(Paths.COMOJUEGO)) {
-                VistaGUIComoSeJuega vista = new VistaGUIComoSeJuega();
-                vista.setControlador(controlador);
-                controlador.setVistaReglas(vista);
-                fxmlLoader.setController(vista);
+    @Override
+    public void stop() throws Exception {
+        super.stop();
+        if (controlador != null) {
+            try {
+                // Le decimos a RMI que deje de exportar este objeto.
+                // Esto liberará el hilo de escucha.
+                UnicastRemoteObject.unexportObject(controlador, true);
+                System.out.println("Controlador des-exportado del registro RMI.");
+            } catch (RemoteException e) {
+                System.err.println("Error al des-exportar el controlador: " + e.getMessage());
             }
-
-
-                Scene scene = new Scene(fxmlLoader.load(), 850, 680);
-                stageWindows.setTitle("QWANTUM");
-                stageWindows.setScene(scene);
-                stageWindows.show();
-
-            } catch (Exception e) {
-
-                e.printStackTrace();
-            }
-
+        }
+        System.exit(0); // un seguro extra de que termina la app
     }
 }
 

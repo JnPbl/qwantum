@@ -2,15 +2,10 @@ package com.example.juegoqwantum.controlador;
 
 import ar.edu.unlu.rmimvc.cliente.IControladorRemoto;
 import ar.edu.unlu.rmimvc.observer.IObservableRemoto;
-import com.example.juegoqwantum.AppGui;
 import com.example.juegoqwantum.model.Eventos;
 import com.example.juegoqwantum.model.IJuego;
 import com.example.juegoqwantum.model.Jugador;
-import com.example.juegoqwantum.utils.Paths;
-import com.example.juegoqwantum.vista.VistaGUIComoSeJuega;
-import com.example.juegoqwantum.vista.VistaGUIConfig;
-import com.example.juegoqwantum.vista.VistaGui;
-import javafx.application.Platform;
+import com.example.juegoqwantum.vista.IVista;
 
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -18,43 +13,21 @@ import java.util.List;
 
 public class ControladorGui implements IControladorRemoto {
     private IJuego modelo;
-
-    private VistaGui vistaJuego;
-    private VistaGUIConfig vistaConfig;
-    private VistaGUIComoSeJuega vistaReglas;
-
+    private IVista vistaJuego;
     private String nombreJugador;
 
-    public ControladorGui() {
-    }
-
-
-    public void setVistaConfig(VistaGUIConfig vista) {
-        this.vistaConfig = vista;
-        vistaJuego = null;
-        vistaReglas = null;
-    }
-
-    public void setVistaJuego(VistaGui vista) {
+    public ControladorGui(IVista vista) {
         this.vistaJuego = vista;
-        vistaConfig = null;
-        vistaReglas = null;
-    }
-
-    public void setVistaReglas(VistaGUIComoSeJuega vista) {
-        this.vistaReglas = vista;
-        vistaJuego = null;
-        vistaConfig = null;
+        this.vistaJuego.setControlador(this);
     }
 
     //------------metodos vista Juego----------------------------
 
+    public int getCantidadDeTiradas() throws RemoteException {
+        return modelo.getCantidadDeTiradas();
+    }
 
-    public void tirarDados() throws RemoteException {
-        if (this.modelo == null) {
-            vistaJuego.mostrarMensaje("Estableciendo conexión remota con el servidor Qwantum... Espere un momento.");
-            return;
-        }
+    public boolean tirarDados() throws RemoteException {
         boolean resultado = modelo.tirarTodosLosDados();
         if (!resultado) {
             vistaJuego.mostrarMensaje("NO se puede seguir tirando");
@@ -63,6 +36,7 @@ public class ControladorGui implements IControladorRemoto {
                 vistaJuego.mostrarMensaje(" Puede elegir tirar todos los dados otra vez, ó elegir solo algunos para volver a tirar ");
             }
         }
+        return resultado;
     }
 
     public void tirarDadosElegidos(List<Integer> dados) throws RemoteException {
@@ -89,13 +63,13 @@ public class ControladorGui implements IControladorRemoto {
     }
 
 
-    public void penalizar() throws RemoteException {
+    public boolean penalizar() throws RemoteException {
         if (modelo.getCantidadDeTiradas() == 0) {
             vistaJuego.mostrarMensaje("Debe tirar los dados primero");
-        } else {
-            modelo.agregarPenalizacion();
-
+            return false;
         }
+        modelo.agregarPenalizacion();
+        return true;
     }
 
 
@@ -103,60 +77,24 @@ public class ControladorGui implements IControladorRemoto {
         modelo.pasar(nombreJugador);
     }
 
-    public void volverAJugar()throws RemoteException {
-        modelo.reiniciarJuego();
-        AppGui.appGui.setScene(Paths.CONFIG);
+    public void confirmarResultados() throws RemoteException {
+        modelo.confirmarResultados(nombreJugador);
     }
 
-/*
-    @Override
-    public void actualizar() {
-        switch (modelo.getEstadoActual()) {
-            case JUEGO_INICIADO:
-                vista.mostrarMensaje("Es tu turno " + modelo.getJugadorActual().getNombre());
-                vista.actualizarJugador(modelo.getJugadorActual().getNombre());
-                vista.actualizarTiradas(modelo.getCantidadDeTiradas());
-                vista.actualizarPenalizacion(modelo.getJugadorActual().getPenalizazacion());
-                vista.actualizarPlanilla(modelo.getPlanillaJugadorActual().getPlanilla());
-                vista.actualizarPuntajePorColumna(modelo.getJugadorActual().getPuntajePorColumna());
-                break;
-            case DADOS_TIRADOS:
-                vista.mostrarMensaje(" ");
-                vista.actualizarDados(modelo.getDados());
-                vista.actualizarTiradas(modelo.getCantidadDeTiradas());
-                vista.actualizarPenalizacion(modelo.getJugadorActual().getPenalizazacion());
 
-                break;
-            case JUGADA_ELEGIDA:
-                //vista.mostrarDadosTirados(modelo.getDados());
-                vista.actualizarDados(modelo.getDados());
-                break;
-
-            case PENALIZACION:
-                vista.actualizarPenalizacion(modelo.getJugadorActual().getPenalizazacion());
-                break;
-            case JUEGO_FINALIZADO:
-                vista.mostrarFinDeJuego(modelo.getJugadores(), modelo.getGanador());
-                break;
-        }
-    }
-*/
-//------------metodos vista COnfig-----------------
+    //------------metodos vista COnfig-----------------
 
     public void agregarJugador(String nombre) throws RemoteException {
-        modelo.agregarJugador(nombre);
         nombreJugador = nombre;
+        modelo.agregarJugador(nombre);
     }
 
     public void comenzarJuego() throws RemoteException {
-
-        AppGui.appGui.setScene(Paths.JUEGO);
-        modelo.iniciarJuego();
-
+        modelo.comenzarJuego(nombreJugador);
     }
 
     public void comoSeJuega() {
-        AppGui.appGui.setScene(Paths.COMOJUEGO);
+        vistaJuego.mostrarReglas();
     }
 
     public ArrayList<Jugador> cargar() throws RemoteException {
@@ -164,14 +102,18 @@ public class ControladorGui implements IControladorRemoto {
     }
 
 
-// -----------metodos vista Como se juega----------
+    // -----------metodos vista Como se juega----------
 
     public void volver() {
-        AppGui.appGui.setScene(Paths.CONFIG);
+        vistaJuego.mostrarConfiguracion();
     }
 
 
     //-----------------------------------------------------
+
+    public void iniciar() {
+        vistaJuego.iniciar();
+    }
 
     @Override
     public <T extends IObservableRemoto> void setModeloRemoto(T modeloRemoto) throws RemoteException {
@@ -180,89 +122,87 @@ public class ControladorGui implements IControladorRemoto {
 
     @Override
     public void actualizar(IObservableRemoto iObservableRemoto, Object estado) throws RemoteException {
-        Platform.runLater(() -> {
-            try {
-                Eventos evento = (Eventos) estado;
-                if (vistaConfig != null) {
-                    vistaConfig.actualizarJugadores(modelo.getJugadores());
-                    if (modelo.getCantidadJugadores() >= 2 && nombreJugador != null) {
-                        vistaConfig.inhabilitarButonComenzar(false);
-                    } else {
-                        vistaConfig.inhabilitarButonComenzar(true);
-                    }
 
-                    return;
+        Eventos evento = (Eventos) estado;
+
+        switch (evento) {
+            case JUEGO_CONFIG:
+                ArrayList<Jugador> jugadores = modelo.getJugadores();
+                boolean sePuedeComenzar = jugadores.size() >= 2;
+                vistaJuego.actualizarJugadoresEsperando(
+                        jugadores,
+                        sePuedeComenzar
+                );
+                break;
+            case JUGADORES_LISTOS:
+                int listos = modelo.getCantidadJugadoresListos();
+                int total = modelo.getJugadores().size();
+
+                vistaJuego.mostrarMensajeListos(
+                        "Esperando a los demás jugadores... (" +
+                                listos + "/" + total + " listos)"
+                );
+
+                break;
+            case JUEGO_INICIADO:
+                vistaJuego.mostrarJuego();
+                boolean esMiTurno = modelo.getJugadorActual().getNombre().equals(nombreJugador);
+                vistaJuego.actualizarJugador(nombreJugador);
+                vistaJuego.actualizarPenalizacion(modelo.getPenalizacion(nombreJugador));
+                vistaJuego.actualizarPlanilla(modelo.getPlanillaJugador(nombreJugador).getPlanilla());
+                vistaJuego.actualizarPuntajePorColumna(modelo.getPuntajePorColumna(nombreJugador));
+
+                if (esMiTurno) {
+                    vistaJuego.mostrarMensaje("Es tu turno de jugar");
+                    vistaJuego.actualizarTiradas(modelo.getCantidadDeTiradas());
+
+                } else {
+                    vistaJuego.actualizarTiradas(0);
+                    vistaJuego.mostrarMensaje("Es el turno de " + modelo.getJugadorActual().getNombre());
+
                 }
 
-                if (vistaJuego != null) {
+                vistaJuego.habilitarTurnoPrincipal(esMiTurno);
+                break;
+            case DADOS_TIRADOS:
+                vistaJuego.actualizarDados(modelo.getDados());
+                boolean esMiTurnoDados = modelo.getJugadorActual().getNombre().equals(nombreJugador);
+                if (esMiTurnoDados) {
+                    int tiradas = modelo.getCantidadDeTiradas();
+                    vistaJuego.actualizarTiradas(tiradas);
 
-                    switch (evento) {
-                        case JUEGO_INICIADO:
-                            vistaJuego.actualizarJugador(nombreJugador);
-
-                            if (modelo.getJugadorActual().getNombre().equals(nombreJugador)) {
-                                vistaJuego.mostrarMensaje("Es tu turno de jugar");
-                                vistaJuego.actualizarTiradas(modelo.getCantidadDeTiradas());
-                                vistaJuego.inhabilitarButones(false);
-                                vistaJuego.ocultarVistaButton(false);
-                            } else {
-                                vistaJuego.mostrarMensaje("Es el turno de " + modelo.getJugadorActual().getNombre());
-                                vistaJuego.actualizarTiradas(0);
-                                vistaJuego.inhabilitarButones(true);
-                                vistaJuego.ocultarVistaButton(false);
-                            }
-
-                            vistaJuego.actualizarPenalizacion(modelo.getPenalizacion(nombreJugador));
-                            vistaJuego.actualizarPlanilla(modelo.getPlanillaJugador(nombreJugador).getPlanilla());
-                            vistaJuego.actualizarPuntajePorColumna(modelo.getPuntajePorColumna(nombreJugador));
-
-                            break;
-                        case DADOS_TIRADOS:
-                            vistaJuego.actualizarDados(modelo.getDados());
-                            if (modelo.getJugadorActual().getNombre().equals(nombreJugador)) {
-                                vistaJuego.actualizarTiradas(modelo.getCantidadDeTiradas());
-                            } else {
-                                vistaJuego.actualizarTiradas(0);
-                            }
-
-                            break;
-                        case JUGADA_ELEGIDA:
-                            vistaJuego.mostrarMensaje("Espera....los demas jugadores estan jugando");
-                            vistaJuego.actualizarPenalizacion(modelo.getPenalizacion(nombreJugador));
-                            vistaJuego.actualizarDados(modelo.getDados());
-                            if (modelo.getJugadorActual().getNombre().equals(nombreJugador)) {
-                                vistaJuego.inhabilitarButones(true);
-                                vistaJuego.ocultarVistaButton(false);
-                            }
-
-                            if (modelo.getJugadorConsultado().getNombre().equals(nombreJugador)) {
-                                vistaJuego.mostrarMensaje(nombreJugador + " Tienes una oportunidad para elegir una combinacion de DADOS... Quieres elegir ?");
-                                vistaJuego.ocultarVistaButton(true);
-                                vistaJuego.habilitarButtonColor(false);
-
-                            } else {
-                                vistaJuego.ocultarVistaButton(false);
-                                vistaJuego.habilitarButtonColor(true);
-                            }
-                            break;
-
-                        case PENALIZACION:
-                            vistaJuego.actualizarPenalizacion(modelo.getJugadorActual().getPenalizazacion());
-                            break;
-                        case JUEGO_FINALIZADO:
-                            vistaJuego.mostrarFinDeJuego(modelo.getJugadores(), modelo.getGanador());
-                            break;
-
-
-                    }
-                    return;
                 }
 
-            } catch (RemoteException e) {
-                e.printStackTrace();
-            }
-        });
+                break;
+            case JUGADA_ELEGIDA:
+                vistaJuego.actualizarPenalizacion(modelo.getPenalizacion(nombreJugador));
+                vistaJuego.actualizarDados(modelo.getDados());
 
+                boolean soyConsultado = modelo.getJugadorConsultado() != null && modelo.getJugadorConsultado().getNombre().equals(nombreJugador);
+
+                if (soyConsultado) {
+                    vistaJuego.mostrarMensaje("\n" + nombreJugador + " Tienes una oportunidad para elegir una combinacion de DADOS... Quieres elegir ?");
+
+                } else {
+                    vistaJuego.mostrarMensaje("Espera....los demas jugadores estan jugando");
+
+                }
+
+                vistaJuego.solicitarDecisionConsulta(soyConsultado);
+                break;
+
+            case PENALIZACION:
+                vistaJuego.actualizarPenalizacion(modelo.getJugadorActual().getPenalizazacion());
+                break;
+            case JUEGO_FINALIZADO:
+                vistaJuego.mostrarFinDeJuego(modelo.getJugadores(), modelo.getGanador());
+                break;
+
+            case JUEGO_REINICIADO:
+               volver();
+                break;
+        }
+        return;
 
     }
 }

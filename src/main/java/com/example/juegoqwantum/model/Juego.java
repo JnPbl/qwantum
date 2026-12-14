@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Juego extends ObservableRemoto implements Serializable, IJuego {
     private final int NUMERO_MAX_PENALIZACIONES = -2;
@@ -17,16 +19,20 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     private ArrayList<Jugador> jugadores;
     private ArrayList<Jugador> jugadoresQuePuedenElegir;
+    private ArrayList<Jugador> jugadoresListos;
     private ArrayList<Dado> dados;
     private int cantidadDeTiradas;
     private int jugadorActual;
     private Jugador jugadorConsultado;
     private Eventos estadoActual;
+    private boolean reinicioRealizado = false;
+    private Set<String> jugadoresQueConfirmaronResultados = new HashSet<>();
 
 
     public Juego() {
         this.jugadores = new ArrayList<>();
         this.jugadoresQuePuedenElegir = new ArrayList<>();
+        this.jugadoresListos = new ArrayList<>();
         this.CANT_DADOS_TOTALES = CANT_DADOS_COLORES + CANT_DADOS_COMUN;
         this.dados = new ArrayList<>(CANT_DADOS_TOTALES);
         agregarDados();
@@ -40,13 +46,39 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     }
 
     @Override
+    public void comenzarJuego(String nombreJugador) throws RemoteException {
+
+        Jugador jugador = buscarJugador(nombreJugador);
+
+        if (jugador == null) {
+            return;
+        }
+
+        if (!jugadoresListos.contains(jugador)) {
+            jugadoresListos.add(jugador);
+        }
+
+        if (jugadoresListos.size() == jugadores.size()) {
+            iniciarJuego();
+        }else {
+            notificarObservadores(Eventos.JUGADORES_LISTOS);
+        }
+    }
+
+    @Override
     public void iniciarJuego() throws RemoteException {
+        reinicioRealizado = false;
         this.estadoActual = Eventos.JUEGO_INICIADO;
         notificarObservadores(this.estadoActual);
     }
 
     @Override
-    public void reiniciarJuego() throws RemoteException {
+    public synchronized void reiniciarJuego() throws RemoteException {
+        if (reinicioRealizado) {
+            return;
+        }
+
+        reinicioRealizado = true;
         this.cantidadDeTiradas = 0;
         this.jugadorActual = 0;
         for (Jugador j : jugadores) {
@@ -62,7 +94,34 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         }
         jugadoresQuePuedenElegir.clear();
         jugadorConsultado = null;
+        jugadoresListos.clear();
 
+        jugadoresQueConfirmaronResultados.clear();
+    }
+
+    public void confirmarResultados(String nombreJugador) throws RemoteException {
+
+        boolean debeNotificarReinicio = false;
+
+        synchronized (this) {
+
+            if (reinicioRealizado) {
+                return;
+            }
+
+            jugadoresQueConfirmaronResultados.add(nombreJugador);
+
+            if (jugadoresQueConfirmaronResultados.size() == jugadores.size()) {
+
+                reiniciarJuego();
+
+                debeNotificarReinicio = true;
+            }
+        }
+
+        if (debeNotificarReinicio) {
+            notificarObservadores(Eventos.JUEGO_REINICIADO);
+        }
     }
 
     @Override
@@ -376,6 +435,10 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         listaActualizada.addAll(ganadores);
         listaActualizada.sort((j1, j2) -> Integer.compare(j2.getPuntajeTotal(), j1.getPuntajeTotal()));
         guardar(listaActualizada);
+    }
+
+    public int getCantidadJugadoresListos() throws RemoteException {
+        return jugadoresListos.size();
     }
 
     @Override
