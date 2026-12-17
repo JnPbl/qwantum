@@ -152,6 +152,42 @@
     -fx-text-fill: white;
 }
 
+/* button togle */
+.toggle-transparente {
+    -fx-background-color: rgba(220, 0, 43, 0.5);
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-padding: 4px;
+    -fx-cursor: hand;
+}
+
+
+
+.toggle-transparente:selected {
+    -fx-background-color: rgba(0, 200, 0, 0.5);
+}
+
+
+
+.toggle-transparente:hover {
+    -fx-background-color: rgba(55, 192, 237, 0.5);
+    -fx-background-radius:50%;
+}
+
+.toggle-transparente:focused{
+-fx-background-insets: 0;
+-fx-focus-color: transparent;
+-fx-faint-focus-color: transparent;
+}
+/*-------------------------*/
+
+.slider-musica .thumb {
+-fx-background-color:#00c800;
+-fx-background-radius:50%;
+-fx-cursor:hand;
+}
+
 
 
 

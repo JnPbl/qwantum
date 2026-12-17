@@ -17,6 +17,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 
 import java.net.URL;
@@ -47,6 +49,12 @@ public class VistaGui implements IVista {
     @FXML
     private Label lbPenalizar;
 
+    @FXML
+    private ImageView imgsonido,imgMusica;
+
+    @FXML
+    private Slider volumen;
+
     //---- label de borderPane left ( PLANILLA ) -----------
 
     @FXML
@@ -73,6 +81,7 @@ public class VistaGui implements IVista {
     @FXML
     private GridPane gridPaneDados;
 
+
     //---- buttons de borderPane right -----------
 
     @FXML
@@ -97,6 +106,8 @@ public class VistaGui implements IVista {
     @FXML
     private Label msjListos;
 
+    @FXML
+    private ToggleButton btnSonido, btnSonido2, btnMusica;
 
     //-------------------------------------------------
     //----------------VISTA REGLAS---------------------
@@ -119,6 +130,16 @@ public class VistaGui implements IVista {
 
     @FXML
     public void initialize() {
+        btnSonido2.setSelected(true);
+        btnMusica.setSelected(false);
+        imgsonido.setImage(
+                new Image(getClass().getResourceAsStream("/com/example/juegoqwantum/images/efectoOn.png"))
+        );
+
+        imgMusica.setImage(new Image(getClass().getResourceAsStream("/com/example/juegoqwantum/images/efectoOn.png")));
+        volumen.valueProperty().addListener((observable, valorAnterior, valorNuevo)->{
+            com.example.juegoqwantum.utils.Sonido.setVolumenMusicaFondo(valorNuevo.doubleValue());
+        });
         vistaConfig.setVisible(true);
         vistaConfig.setManaged(true);
         vistaJuego.setVisible(false);
@@ -622,6 +643,34 @@ public class VistaGui implements IVista {
 
     public void inhabilitarButonComenzar(boolean estado) {
         btnComenzar.setDisable(estado);
+    }
+
+    @FXML
+    private void alternarSonido() {
+        boolean sonidosActivos = btnSonido2.isSelected();
+        com.example.juegoqwantum.utils.Sonido.setEfectosHabilitados(sonidosActivos);
+        String imagen = sonidosActivos
+                ? "/com/example/juegoqwantum/images/efectoOn.png"
+                : "/com/example/juegoqwantum/images/efectoOff.png";
+
+        imgsonido.setImage(
+                new Image(getClass().getResourceAsStream(imagen))
+        );
+
+    }
+
+    @FXML
+    private void alternarMusica() {
+        boolean musicaActiva = btnMusica.isSelected();
+        com.example.juegoqwantum.utils.Sonido.setMusicaHabilitados(musicaActiva);
+        String imagen = musicaActiva
+                ? "/com/example/juegoqwantum/images/efectoOn.png"
+                : "/com/example/juegoqwantum/images/efectoOff.png";
+
+        imgMusica.setImage(
+                new Image(getClass().getResourceAsStream(imagen))
+        );
+
     }
 
     //---------------Metodos vista reglas-------------------------------------

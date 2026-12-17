@@ -35,7 +35,7 @@ public class AppGui extends Application {
         Sonido.cargarEfecto("elegirColor", "/com/example/juegoqwantum/sonidos/elegircolor.mp3");
         Sonido.cargarEfecto("pasar", "/com/example/juegoqwantum/sonidos/pasar.mp3");
 
-        //Sonido.playMusicaFondo("/com/example/juegoqwantum/sonidos/musicaFondo.mp3");
+        Sonido.playMusicaFondo("/com/example/juegoqwantum/sonidos/musicaFondo.mp3");
 
         //Levanta el archivo FXML y lo convierte en una escena
         FXMLLoader fxmlLoader = new FXMLLoader(AppGui.class.getResource("/com/example/juegoqwantum/main-view.fxml"));

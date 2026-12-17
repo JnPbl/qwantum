@@ -10,7 +10,32 @@ public class Sonido {
 
     private static final Map<String, Media> efectos = new HashMap<>();
     private static MediaPlayer musicPlayer;
+    private static boolean efectosHabilitados = true;
+    private static boolean musicaHabilitada = false;
+    private static String rutaMusicalActual;
+    private static double volumenMusicaFondo = 0.2;
 
+
+    public static void setEfectosHabilitados(boolean habilitados) {
+        efectosHabilitados = habilitados;
+    }
+
+    public static void setMusicaHabilitados(boolean habilitados){
+        musicaHabilitada = habilitados;
+        if(musicPlayer != null){
+            if(habilitados){
+                musicPlayer.play();
+            }else {
+                musicPlayer.pause();
+            }
+        }else if(habilitados && rutaMusicalActual != null){
+            playMusicaFondo(rutaMusicalActual);
+        }
+    }
+
+    public static boolean isEfectosHabilitados() {
+        return efectosHabilitados;
+    }
 
     public static void cargarEfecto(String nombre, String path){
         URL url = Sonido.class.getResource(path);
@@ -22,6 +47,9 @@ public class Sonido {
     }
 
     public static MediaPlayer playEfecto(String nombre) {
+        if (!efectosHabilitados) {
+            return null;
+        }
         Media media = efectos.get(nombre);
         if (media == null) return null;
 
@@ -32,6 +60,10 @@ public class Sonido {
     }
 
     public static void playMusicaFondo(String path) {
+        rutaMusicalActual = path;
+        if (!musicaHabilitada) {
+            return ;
+        }
         if (musicPlayer != null) {
             musicPlayer.stop();
         }
@@ -44,7 +76,15 @@ public class Sonido {
 
         Media media = new Media(url.toExternalForm());
         musicPlayer = new MediaPlayer(media);
+        musicPlayer.setVolume(volumenMusicaFondo);
         musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         musicPlayer.play();
+    }
+
+    public static void setVolumenMusicaFondo(double volumen){
+        volumenMusicaFondo= volumen;
+        if(musicPlayer != null){
+            musicPlayer.setVolume((volumenMusicaFondo));
+        }
     }
 }
