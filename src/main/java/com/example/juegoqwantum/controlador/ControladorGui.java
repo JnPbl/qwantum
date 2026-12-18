@@ -50,16 +50,17 @@ public class ControladorGui implements IControladorRemoto {
         }
     }
 
-    public void elegirColor(int colorElegido) throws RemoteException {
+    public boolean elegirColor(int colorElegido) throws RemoteException {
         if (modelo.getCantidadDeTiradas() == 0) {
             vistaJuego.mostrarMensaje("Debe tirar los dados primero");
-        } else {
+            return false;
+        }
             boolean resultado;
             resultado = modelo.elegirColor(colorElegido, nombreJugador);
             if (!resultado) {
                 vistaJuego.mostrarMensaje("No se puede agregar este color.");
             }
-        }
+        return resultado;
     }
 
 

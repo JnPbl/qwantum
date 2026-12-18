@@ -58,7 +58,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
             jugadoresListos.add(jugador);
         }
 
-        if (jugadoresListos.size() == jugadores.size()) {
+        if (jugadores.size() >= 2 && jugadoresListos.size() == jugadores.size()) {
             iniciarJuego();
         }else {
             notificarObservadores(Eventos.JUGADORES_LISTOS);
@@ -214,6 +214,10 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     public boolean elegirCombinacionAJugadorActual(int color) throws RemoteException {
         Color colorElegido = Color.values()[color];
 
+        if (!hayDadoDisponibleDelColor(colorElegido)) {
+            return false;
+        }
+
         int sumaTotalDeCaras = 0;
         for (Dado dado : dados) {
             sumaTotalDeCaras += dado.getValorCara(colorElegido);
@@ -249,6 +253,20 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     }
 
+    private boolean hayDadoDisponibleDelColor(Color color) {
+        for (Dado dado : dados) {
+            if (dado instanceof DadoColor) {
+                DadoColor dadoColor = (DadoColor) dado;
+
+                if (dadoColor.getColorCara() == color) {
+                    return dadoColor.isDisponible();
+                }
+            }
+        }
+
+        return true;
+    }
+
     private boolean verificarFinDeJuego() {
         for (Jugador j : jugadores) {
             if (j.isPlanillaLLena() || j.getPenalizazacion() == NUMERO_MAX_PENALIZACIONES) {
@@ -262,6 +280,11 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     @Override
     public boolean elegirCOombinacionAJugadorNoActivo(Jugador jugador, int color) throws RemoteException {
         Color colorElegido = Color.values()[color];
+
+        if (!hayDadoDisponibleDelColor(colorElegido)) {
+            return false;
+        }
+
         int sumaTotalDeCaras = 0;
         for (Dado dado : dados) {
             sumaTotalDeCaras += dado.getValorCara(colorElegido);

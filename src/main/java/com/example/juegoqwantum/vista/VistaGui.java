@@ -136,7 +136,7 @@ public class VistaGui implements IVista {
                 new Image(getClass().getResourceAsStream("/com/example/juegoqwantum/images/efectoOn.png"))
         );
 
-        imgMusica.setImage(new Image(getClass().getResourceAsStream("/com/example/juegoqwantum/images/efectoOn.png")));
+        imgMusica.setImage(new Image(getClass().getResourceAsStream("/com/example/juegoqwantum/images/music_Off.png")));
         volumen.valueProperty().addListener((observable, valorAnterior, valorNuevo)->{
             com.example.juegoqwantum.utils.Sonido.setVolumenMusicaFondo(valorNuevo.doubleValue());
         });
@@ -369,7 +369,7 @@ public class VistaGui implements IVista {
     @Override
     public void actualizarJugador(String nombre) {
         Platform.runLater(() -> {
-            this.lbJugador.setText("TURNO : " + nombre);
+            this.lbJugador.setText("JUGADOR : " + nombre);
             this.gridPaneDados.setVisible(false);
         });
     }
@@ -563,7 +563,10 @@ public class VistaGui implements IVista {
 
     @Override
     public void mostrarConfiguracion() {
-        cambiarVistaPantalla(Pantalla.CONFIG);
+        Platform.runLater(() -> {
+            cambiarVistaPantalla(Pantalla.CONFIG);
+            mostrarRanking();
+        });
     }
 
     @Override
@@ -602,6 +605,7 @@ public class VistaGui implements IVista {
     public void mostrarRanking() {
         try {
             if (controlador != null) {
+                listaGanadores.getItems().clear();
                 ArrayList<Jugador> ganadores = controlador.cargar();
                 listaGanadores.getItems().addAll(ganadores);
 
@@ -664,8 +668,8 @@ public class VistaGui implements IVista {
         boolean musicaActiva = btnMusica.isSelected();
         com.example.juegoqwantum.utils.Sonido.setMusicaHabilitados(musicaActiva);
         String imagen = musicaActiva
-                ? "/com/example/juegoqwantum/images/efectoOn.png"
-                : "/com/example/juegoqwantum/images/efectoOff.png";
+                ? "/com/example/juegoqwantum/images/music_On.png"
+                : "/com/example/juegoqwantum/images/music_Off.png";
 
         imgMusica.setImage(
                 new Image(getClass().getResourceAsStream(imagen))

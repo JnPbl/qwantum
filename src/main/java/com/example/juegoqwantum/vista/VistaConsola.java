@@ -76,7 +76,7 @@ public class VistaConsola implements IVista {
         }
 
         System.out.println("1 - Dado Comun: " + (dados.get(0)).getValorCara() + "\n");
-        System.out.println("- Dados de Color: " );
+        System.out.println("- Dados de Color: ");
         for (int i = 1; i < dados.size(); i++) {
             DadoColor d = (DadoColor) dados.get(i);
             if (d.isDisponible()) {
@@ -178,16 +178,23 @@ public class VistaConsola implements IVista {
     public void solicitarDecisionConsulta(boolean debeResponder) {
         if (debeResponder) {
             new Thread(() -> {
-                int desicion = mostrarVistaParaELegirAJugadorConsultado();
-                try {
-                    if (desicion == 1) {
-                        int color = elegirCombinaciondeDados();
-                        controlador.elegirColor(color);
-                    } else {
-                        controlador.pasar();
+                boolean decisionTomada = false;
+                while (!decisionTomada) {
+                    int desicion = mostrarVistaParaELegirAJugadorConsultado();
+                    try {
+                        if (desicion == 1) {
+                            int color = elegirCombinaciondeDados();
+                            if (controlador.elegirColor(color)) {
+                                decisionTomada = true;
+                            }
+                        } else if (desicion == 2) {
+                            controlador.pasar();
+                            decisionTomada = true;
+                        }
+                    } catch (RemoteException e) {
+                        mostrarMensaje("Error: " + e.getMessage());
+                        decisionTomada = true;
                     }
-                } catch (RemoteException e) {
-                    mostrarMensaje("Error: " + e.getMessage());
                 }
             }).start();
         }
@@ -239,7 +246,7 @@ public class VistaConsola implements IVista {
                     System.out.println("--                 * no haydatos *                         --");
                 } else {
                     for (Jugador j : ganadores) {
-                        System.out.println("-- -" + j.getNombre() + " " + j.getPuntajeTotal() +" pts");
+                        System.out.println("-- -" + j.getNombre() + " " + j.getPuntajeTotal() + " pts");
                     }
                 }
             }
@@ -329,7 +336,7 @@ public class VistaConsola implements IVista {
             try {
                 switch (opcion) {
                     case 1:
-                        if (tiradasActuales<2) {
+                        if (tiradasActuales < 2) {
                             controlador.tirarDados();
                         } else {
                             mostrarMensaje("Ya realizaste las 2 tiradas permitidas. Debes elegir color o penalizar.");
@@ -338,10 +345,10 @@ public class VistaConsola implements IVista {
                         break;
                     case 2:
                         if (tiradasActuales < 2) {
-                        List<Integer> dados = solicitarIndicesDadosParaVolverATirar();
-                        if (!dados.isEmpty()) {
-                            controlador.tirarDadosElegidos(dados);
-                        }
+                            List<Integer> dados = solicitarIndicesDadosParaVolverATirar();
+                            if (!dados.isEmpty()) {
+                                controlador.tirarDadosElegidos(dados);
+                            }
                         } else {
                             mostrarMensaje("Ya realizaste las 2 tiradas permitidas. Debes elegir color o penalizar.");
                         }
@@ -349,8 +356,9 @@ public class VistaConsola implements IVista {
                     case 3:
                         int color = elegirCombinaciondeDados();
                         if (color != -1) {
-                            controlador.elegirColor(color);
-                            enjuego = false;
+                            if (controlador.elegirColor(color)) {
+                                enjuego = false;
+                            }
                         }
                         break;
                     case 4:

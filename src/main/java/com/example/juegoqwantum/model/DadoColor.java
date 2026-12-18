@@ -28,7 +28,7 @@ public class DadoColor extends Dado implements Serializable {
 
     @Override
     public int getValorCara(Color color){
-        if( this.colorCara == color){
+        if(this.disponible && this.colorCara == color){
             return this.getValorCara();
         }
 
